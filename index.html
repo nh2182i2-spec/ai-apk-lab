@@ -5,75 +5,119 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10131b">
 <meta name="description" content="AI APK LAB — laboratório de compatibilidade Android">
-<title>AI APK LAB 0.2.2</title>
+<title>AI APK LAB 0.3.0</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{color-scheme:dark;--line:#293447;--txt:#eef3fb;--muted:#9ba9bc;--green:#4ade80;--amber:#fbbf24}
+:root{color-scheme:dark;--line:#293447;--txt:#eef3fb;--muted:#9ba9bc;--green:#4ade80;--amber:#fbbf24;--red:#f87171}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17243a 0,#0d1017 55%);color:var(--txt);font:15px system-ui,sans-serif;min-height:100vh}
 main{max-width:900px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#2563eb,#16a34a);display:grid;place-items:center;font-size:22px;font-weight:800}.brand h1{font-size:20px;letter-spacing:.08em;margin:0}.brand small{color:var(--muted);font-size:10px;letter-spacing:.12em}.pill,.tag{border:1px solid #27553b;color:#86efac;background:#10251b;border-radius:99px;padding:6px 10px;font-size:11px}
 h2{font-size:20px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 18px;line-height:1.5}.hero{background:linear-gradient(135deg,#18263a,#151b26 65%);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:16px}.hero p,.card p{color:var(--muted);line-height:1.5}.card{background:rgba(21,27,38,.96);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}.device{display:flex;justify-content:space-between;gap:12px;align-items:center}.device small{display:block;color:var(--muted)}.section{margin-top:18px}.upload{border:1.5px dashed #49617e;border-radius:16px;padding:22px;text-align:center;background:#111a27}
 .upload input{display:block;width:100%;max-width:100%;margin:14px auto 0;color:var(--txt);font:13px system-ui,sans-serif}
-button{display:inline-block;background:#2563eb;color:white;padding:11px 17px;border:0;border-radius:11px;font-weight:650;cursor:pointer;margin-top:12px}button:disabled{opacity:.4}.secondary{background:#263346}.filename{color:var(--green);font-size:12px;margin-top:10px;overflow-wrap:anywhere}.notice{border-left:3px solid var(--amber);padding:10px 12px;background:#282315;color:#e8d9a8;border-radius:7px;font-size:12px;line-height:1.5;margin-top:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ico{font-size:23px}.status{color:var(--muted);font-size:12px}.footer{color:#748196;text-align:center;font-size:11px;margin-top:28px;line-height:1.5}
+button{display:inline-block;background:#2563eb;color:white;padding:11px 17px;border:0;border-radius:11px;font-weight:650;cursor:pointer;margin-top:12px}button:disabled{opacity:.4}.secondary{background:#263346}.filename{color:var(--green);font-size:12px;margin-top:10px;overflow-wrap:anywhere}.notice{border-left:3px solid var(--amber);padding:10px 12px;background:#282315;color:#e8d9a8;border-radius:7px;font-size:12px;line-height:1.5;margin-top:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ico{font-size:23px}.status{color:var(--muted);font-size:12px}.footer{color:#748196;text-align:center;font-size:11px;margin-top:28px;line-height:1.5}.ok{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}ul{padding-left:20px;line-height:1.6;font-size:13px;overflow-wrap:anywhere}
 @media(min-width:650px){main{padding:34px 24px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding:28px}}
 </style>
 </head>
 <body><main>
-<header class="top"><div class="brand"><div class="logo">A</div><div><h1>AI APK LAB</h1><small>ANDROID COMPATIBILITY ENGINE</small></div></div><span class="pill">VERSÃO 0.2.2</span></header>
-<section class="hero"><div class="status">● Inspector local ativo · nenhum arquivo é enviado</div><h2 style="margin-top:13px">Seu laboratório Android</h2><p>Inspecione a estrutura interna de APKs e reúna evidências para investigar incompatibilidades com Android 10.</p></section>
-<section class="card device"><div><strong>Dispositivo de referência</strong><small>Galaxy S9 · Snapdragon 845 · ARM64</small></div><span class="tag">Android 10</span></section>
-<section class="section"><h2>APK Inspector</h2><p class="sub">Escolha um APK. A análise lê o índice ZIP sem carregar o APK inteiro na memória.</p>
+<header class="top"><div class="brand"><div class="logo">A</div><div><h1>AI APK LAB</h1><small>ANDROID COMPATIBILITY ENGINE</small></div></div><span class="pill">VERSÃO 0.3.0</span></header>
+<section class="hero"><div class="status">● Inspector local ativo · nenhum arquivo é enviado</div><h2 style="margin-top:13px">Diagnóstico de compatibilidade</h2><p>Leitura seletiva do APK: Manifest binário, metadados ELF e dependências nativas quando tecnicamente possível.</p></section>
+<section class="card device"><div><strong>Dispositivo de referência</strong><small>Galaxy S9 · Snapdragon 845 · ARM64 · Android 10</small></div><span class="tag">API 29</span></section>
+<section class="section"><h2>APK Inspector</h2><p class="sub">O laboratório lê o índice ZIP e extrai somente os arquivos necessários. O APK inteiro não é carregado na memória.</p>
 <div class="upload"><div class="ico">📦</div><strong>Selecione o arquivo APK abaixo</strong>
 <input id="apk" type="file" accept=".apk,application/vnd.android.package-archive" aria-label="Selecionar arquivo APK">
 <div id="filename" class="filename">Nenhum arquivo selecionado</div><button id="analyzeBtn" disabled>Analisar APK</button></div><div id="analysisResult" class="section" aria-live="polite"></div>
-<div class="notice">Privacidade: o APK permanece no seu dispositivo. Esta versão lê somente o diretório central do ZIP para listar arquivos, DEX e arquiteturas nativas. Ainda não interpreta o AndroidManifest binário nem confirma compatibilidade de execução.</div></section>
-<section class="section grid"><article class="card"><div class="ico">🔬</div><h3>Análise estrutural</h3><p>Entradas ZIP, DEX e bibliotecas nativas.</p></article><article class="card"><div class="ico">🧠</div><h3>Diagnóstico IA</h3><p>Próxima etapa: interpretar os relatórios.</p></article><article class="card"><div class="ico">🛠️</div><h3>Plano de correção</h3><p>Alterações controladas e reversíveis.</p></article><article class="card"><div class="ico">📋</div><h3>Relatórios</h3><p>Baixe o resultado para compartilhar e investigar.</p></article></section>
-<section class="section card"><h3 style="margin-top:0">Projeto prioritário</h3><div class="device"><div><strong>Poppy Playtime Chapter 3</strong><small>Investigação de compatibilidade Android 10</small></div><span class="tag">Em preparação</span></div></section>
-<div class="footer">AI APK LAB · versão 0.2.2 · análise estrutural local</div></main>
+<div class="notice">Privacidade: o arquivo permanece no dispositivo. Esta análise não modifica nem assina APKs. Bibliotecas grandes podem ser limitadas para proteger a memória do celular.</div></section>
+<section class="section grid"><article class="card"><div class="ico">🔬</div><h3>Manifest</h3><p>Pacote, SDK mínimo e SDK alvo, quando presentes e legíveis.</p></article><article class="card"><div class="ico">🧩</div><h3>Bibliotecas ELF</h3><p>Classe, arquitetura e dependências nativas.</p></article><article class="card"><div class="ico">🧠</div><h3>Diagnóstico</h3><p>Indícios técnicos; não substitui teste real nem logs.</p></article><article class="card"><div class="ico">📋</div><h3>Relatório</h3><p>Baixe os resultados para investigação.</p></article></section>
+<section class="section card"><h3 style="margin-top:0">Projeto prioritário</h3><div class="device"><div><strong>Poppy Playtime Chapter 3</strong><small>Investigação de compatibilidade Android 10</small></div><span class="tag">Em análise</span></div></section>
+<div class="footer">AI APK LAB · versão 0.3.0 · análise local seletiva</div></main>
 <script>
 const input=document.getElementById('apk'),label=document.getElementById('filename'),btn=document.getElementById('analyzeBtn'),out=document.getElementById('analysisResult');let chosen=null;
 function syncSelectedFile(){chosen=input.files&&input.files.length?input.files[0]:null;label.textContent=chosen?chosen.name+' · '+(chosen.size/1048576).toFixed(2)+' MB · selecionado':'Nenhum arquivo selecionado';btn.disabled=!chosen;out.innerHTML='';}
 input.addEventListener('change',syncSelectedFile);input.addEventListener('input',syncSelectedFile);
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function row(k,v){return '<div style="display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)"><span style="color:var(--muted)">'+esc(k)+'</span><strong style="text-align:right;overflow-wrap:anywhere">'+esc(v)+'</strong></div>';}
+function u64(dv,o){const n=dv.getBigUint64(o,true);if(n>BigInt(Number.MAX_SAFE_INTEGER))throw Error('Offset ZIP64 excede o limite seguro do navegador.');return Number(n);}
 async function readZipDirectory(file){
-  const tailStart=Math.max(0,file.size-65557),tail= new Uint8Array(await file.slice(tailStart).arrayBuffer());
-  const view=new DataView(tail.buffer,tail.byteOffset,tail.byteLength);
-  let eocd=-1;
-  for(let i=tail.length-22;i>=0;i--){if(view.getUint32(i,true)===0x06054b50){eocd=i;break;}}
-  if(eocd<0)throw new Error('Índice ZIP não encontrado no final do arquivo.');
-  let count=view.getUint16(eocd+10,true),cdSize=view.getUint32(eocd+12,true),cdOffset=view.getUint32(eocd+16,true);
-  if(count===0xffff||cdSize===0xffffffff||cdOffset===0xffffffff){
-    const loc=eocd-20;if(loc<0||view.getUint32(loc,true)!==0x07064b50)throw new Error('Estrutura ZIP64 não reconhecida.');
-    const zip64Offset=Number(view.getBigUint64(loc+8,true));
-    const z64=new DataView(await file.slice(zip64Offset,zip64Offset+56).arrayBuffer());
-    if(z64.getUint32(0,true)!==0x06064b50)throw new Error('Cabeçalho ZIP64 inválido.');
-    count=Number(z64.getBigUint64(32,true));cdSize=Number(z64.getBigUint64(40,true));cdOffset=Number(z64.getBigUint64(48,true));
-  }
-  if(!Number.isSafeInteger(cdSize)||!Number.isSafeInteger(cdOffset)||cdSize<0||cdOffset<0)throw new Error('Índice ZIP com tamanho ou posição inválida.');
-  if(cdSize>128*1024*1024)throw new Error('O índice interno é excepcionalmente grande; análise interrompida para proteger a memória do celular.');
-  const bytes=new Uint8Array(await file.slice(cdOffset,cdOffset+cdSize).arrayBuffer()),dv=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),decoder=new TextDecoder();
-  const names=[];let p=0;
-  while(p+46<=bytes.length){
-    if(dv.getUint32(p,true)!==0x02014b50)break;
-    const flags=dv.getUint16(p+8,true),nameLen=dv.getUint16(p+28,true),extraLen=dv.getUint16(p+30,true),commentLen=dv.getUint16(p+32,true);
-    if(p+46+nameLen+extraLen+commentLen>bytes.length)throw new Error('Diretório ZIP incompleto ou corrompido.');
-    const nameBytes=bytes.slice(p+46,p+46+nameLen);
-    const name=decoder.decode(nameBytes);
-    if(name && !name.endsWith('/'))names.push(name);
-    p+=46+nameLen+extraLen+commentLen;
-  }
-  if(!names.length)throw new Error('Nenhum arquivo foi encontrado no índice ZIP.');
-  return names;
+ const tailStart=Math.max(0,file.size-65557),tail=new Uint8Array(await file.slice(tailStart).arrayBuffer()),tv=new DataView(tail.buffer,tail.byteOffset,tail.byteLength);let e=-1;
+ for(let i=tail.length-22;i>=0;i--){if(tv.getUint32(i,true)===0x06054b50){e=i;break;}}
+ if(e<0)throw Error('Índice ZIP não encontrado.');let count=tv.getUint16(e+10,true),size=tv.getUint32(e+12,true),offset=tv.getUint32(e+16,true);
+ if(count===0xffff||size===0xffffffff||offset===0xffffffff){const loc=e-20;if(loc<0||tv.getUint32(loc,true)!==0x07064b50)throw Error('Estrutura ZIP64 não reconhecida.');const zoff=u64(new DataView(tail.buffer,tail.byteOffset+loc+8,8),0);const z=new DataView(await file.slice(zoff,zoff+56).arrayBuffer());if(z.getUint32(0,true)!==0x06064b50)throw Error('Cabeçalho ZIP64 inválido.');count=u64(z,32);size=u64(z,40);offset=u64(z,48);}
+ if(size>128*1024*1024)throw Error('Índice ZIP grande demais para leitura segura.');const b=new Uint8Array(await file.slice(offset,offset+size).arrayBuffer()),v=new DataView(b.buffer,b.byteOffset,b.byteLength),dec=new TextDecoder(),entries=[];let p=0;
+ while(p+46<=b.length&&entries.length<count){if(v.getUint32(p,true)!==0x02014b50)break;const flags=v.getUint16(p+8,true),method=v.getUint16(p+10,true),comp0=v.getUint32(p+20,true),uncomp0=v.getUint32(p+24,true),nl=v.getUint16(p+28,true),el=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),local0=v.getUint32(p+42,true);if(p+46+nl+el+cl>b.length)throw Error('Diretório ZIP incompleto.');const name=dec.decode(b.slice(p+46,p+46+nl));let comp=comp0,uncomp=uncomp0,local=local0;let q=p+46+nl,end=q+el;
+  while(q+4<=end){const id=v.getUint16(q,true),len=v.getUint16(q+2,true),s=q+4;if(s+len>end)break;if(id===1){let z=s;if(uncomp0===0xffffffff){uncomp=u64(v,z);z+=8;}if(comp0===0xffffffff){comp=u64(v,z);z+=8;}if(local0===0xffffffff)local=u64(v,z);}q=s+len;}
+  if(name&&!name.endsWith('/'))entries.push({name,flags,method,comp,uncomp,local});p+=46+nl+el+cl;
+ }
+ if(!entries.length)throw Error('Nenhum arquivo encontrado no índice ZIP.');return entries;
 }
-btn.addEventListener('click',async()=>{if(!chosen)return;btn.disabled=true;btn.textContent='Analisando índice...';out.innerHTML='<div class="card">Lendo somente o índice do APK...</div>';try{
-const names=await readZipDirectory(chosen),dex=names.filter(n=>/^classes(?:[0-9]+)?\.dex$/i.test(n)),libs=names.filter(n=>/^lib\/[^/]+\/[^/]+\.so$/i.test(n)),abis=[...new Set(libs.map(n=>n.split('/')[1]))],assets=names.filter(n=>n.startsWith('assets/')).length,manifest=names.includes('AndroidManifest.xml'),warnings=[];
-if(!abis.includes('arm64-v8a'))warnings.push('Não foi encontrada biblioteca arm64-v8a. Isso não prova incompatibilidade: o app pode ser Java ou usar outra arquitetura.');
-if(!manifest)warnings.push('AndroidManifest.xml não encontrado; confirme se o arquivo é um APK completo.');
-if(!dex.length)warnings.push('Nenhum DEX padrão encontrado; pode ser um pacote dividido ou formato incomum.');
-const d=dex.length?dex.join(', '):'Nenhum encontrado',a=abis.length?abis.join(', '):'Nenhuma biblioteca .so encontrada',m=manifest?'Encontrado (formato binário Android; conteúdo ainda não decodificado)':'Ausente';
-const report=['AI APK LAB 0.2.2 — Relatório estrutural','Arquivo: '+chosen.name,'Tamanho: '+(chosen.size/1048576).toFixed(2)+' MB','Entradas ZIP: '+names.length,'DEX: '+d,'ABIs: '+a,'Bibliotecas .so: '+libs.length,'Arquivos em assets: '+assets,'Manifest: '+m,'','Alertas:',...warnings.map(x=>'- '+x),'','Método: leitura do diretório central ZIP; o APK inteiro não foi carregado na memória.','Limitação: esta análise não confirma compatibilidade Android 10.'].join('\n');
-out.innerHTML='<div class="card"><div class="status">● Análise estrutural concluída no navegador</div><h3>Relatório do APK</h3>'+row('Arquivo',chosen.name)+row('Tamanho',(chosen.size/1048576).toFixed(2)+' MB')+row('Entradas no pacote',names.length)+row('Arquivos DEX',d)+row('Arquiteturas nativas',a)+row('Bibliotecas .so',libs.length)+row('Arquivos em assets',assets)+row('Manifest',m)+(warnings.length?'<h3>Itens para investigar</h3><ul style="color:var(--amber);font-size:13px;line-height:1.6">'+warnings.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p style="color:var(--green)">Nenhum alerta estrutural básico encontrado.</p>')+'<div class="notice">Análise do índice ZIP, sem carregar os dados completos do APK. Ainda não analisa APIs chamadas, conteúdo nativo, Manifest binário ou logs de execução.</div><button id="saveReport" class="secondary">Baixar relatório TXT</button></div>';
-document.getElementById('saveReport').onclick=()=>{const blob=new Blob([report],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ai-apk-lab-report.txt';a.click();URL.revokeObjectURL(url);};
-}catch(e){out.innerHTML='<div class="notice">Falha ao ler o índice do APK: '+esc(e.message||e)+'. Selecione o arquivo novamente e tente mais uma vez.</div>';}finally{btn.disabled=!chosen;btn.textContent='Analisar APK';}});
+async function extractEntry(file,e,maxBytes){
+ if(e.flags&1)throw Error('O arquivo '+e.name+' está criptografado.');if(e.uncomp>maxBytes)throw Error(e.name+' tem '+e.uncomp+' bytes; excede o limite seguro de '+maxBytes+' bytes.');
+ const h=new DataView(await file.slice(e.local,e.local+30).arrayBuffer());if(h.byteLength<30||h.getUint32(0,true)!==0x04034b50)throw Error('Cabeçalho local inválido para '+e.name);
+ const start=e.local+30+h.getUint16(26,true)+h.getUint16(28,true),compressed=file.slice(start,start+e.comp);
+ if(e.method===0)return new Uint8Array(await compressed.arrayBuffer());
+ if(e.method!==8)throw Error('Método de compressão '+e.method+' não suportado para '+e.name+'.');
+ if(typeof DecompressionStream==='undefined')throw Error('Este navegador não oferece descompressão ZIP necessária para '+e.name+'.');
+ let stream;try{stream=compressed.stream().pipeThrough(new DecompressionStream('deflate-raw'));}catch(_){throw Error('Este navegador não suporta deflate-raw para extrair '+e.name+'.');}
+ const ab=await new Response(stream).arrayBuffer();if(ab.byteLength!==e.uncomp)throw Error('Tamanho descompactado inesperado em '+e.name+'.');return new Uint8Array(ab);
+}
+function readLen8(b,p){let x=b[p++],n=x&0x7f;if(x&0x80)n=(n<<8)|b[p++];return [n,p];}
+function readLen16(v,p){let x=v.getUint16(p,true);return x&0x8000? [((x&0x7fff)<<16)|v.getUint16(p+2,true),p+4]:[x,p+2];}
+function parseStringPool(b,start,size){
+ const v=new DataView(b.buffer,b.byteOffset,b.byteLength),count=v.getUint32(start+8,true),flags=v.getUint32(start+16,true),stringsStart=v.getUint32(start+20,true),utf8=!!(flags&0x100),arr=[];
+ for(let i=0;i<count;i++){let off=start+stringsStart+v.getUint32(start+28+i*4,true),p=off,s='';if(utf8){let a=readLen8(b,p);p=a[1];let c=readLen8(b,p);p=c[1];s=new TextDecoder().decode(b.slice(p,p+c[0]));}else{let a=readLen16(v,p);p=a[1];let n=a[0];s='';for(let j=0;j<n&&p+1<b.length;j++,p+=2)s+=String.fromCharCode(v.getUint16(p,true));}arr.push(s);}
+ return arr;
+}
+function parseManifest(b){
+ const v=new DataView(b.buffer,b.byteOffset,b.byteLength);if(b.length<8||v.getUint16(0,true)!==3)throw Error('O AndroidManifest não parece ser XML binário Android.');
+ const total=v.getUint32(4,true);if(total>b.length||total<8)throw Error('Tamanho inválido no Manifest.');let p=8,strings=[],result={package:'Não identificado',versionName:'Não identificado',versionCode:'Não identificado',minSdk:'Não declarado',targetSdk:'Não declarado',usesSdk:false,permissions:[],features:[]};
+ while(p+8<=total){const type=v.getUint16(p,true),hs=v.getUint16(p+2,true),sz=v.getUint32(p+4,true);if(sz<8||p+sz>total)break;
+  if(type===1)strings=parseStringPool(b,p,sz);
+  if(type===0x102&&strings.length){const ext=p+16;if(ext+20<=p+sz){const nameIdx=v.getUint32(ext+4,true),tag=strings[nameIdx]||'',attrStart=v.getUint16(ext+8,true),attrSize=v.getUint16(ext+10,true),attrCount=v.getUint16(ext+12,true),attrs=ext+attrStart,values={};
+   for(let i=0;i<attrCount;i++){const a=attrs+i*attrSize;if(a+20>p+sz)break;const ni=v.getUint32(a+4,true),raw=v.getUint32(a+8,true),dataType=v.getUint8(a+15),data=v.getUint32(a+16,true),key=strings[ni]||'';let value=raw!==0xffffffff?(strings[raw]??''):(dataType===3?(strings[data]??''):(dataType===0x10||dataType===0x11?String(data):dataType===0x12?String(!!data):String(data)));values[key]=value;}
+   if(tag==='manifest'){if(values.package)result.package=values.package;if(values.versionName)result.versionName=values.versionName;if(values.versionCode)result.versionCode=values.versionCode;}
+   if(tag==='uses-sdk'){result.usesSdk=true;if(values.minSdkVersion!==undefined)result.minSdk=values.minSdkVersion;if(values.targetSdkVersion!==undefined)result.targetSdk=values.targetSdkVersion;}
+   if(tag==='uses-permission'||tag==='uses-permission-sdk-23'){if(values.name)result.permissions.push(values.name);}
+   if(tag==='uses-feature'&&values.name)result.features.push(values.name);
+  }}p+=sz;
+ }
+ return result;
+}
+function parseElf(b){
+ const v=new DataView(b.buffer,b.byteOffset,b.byteLength);if(b.length<52||b[0]!==0x7f||b[1]!==0x45||b[2]!==0x4c||b[3]!==0x46)throw Error('Cabeçalho ELF inválido.');
+ const cls=b[4],end=b[5]===1;if(!end&&b[5]!==2)throw Error('Endianness ELF desconhecida.');const d=new DataView(b.buffer,b.byteOffset,b.byteLength),u16=o=>d.getUint16(o,end),u32=o=>d.getUint32(o,end),u64=o=>{const x=d.getBigUint64(o,end);return x<=BigInt(Number.MAX_SAFE_INTEGER)?Number(x):NaN;};
+ const machine=u16(18),is64=cls===2;if(!is64&&cls!==1)throw Error('Classe ELF desconhecida.');
+ const phoff=is64?u64(32):u32(28),phentsize=u16(is64?54:42),phnum=u16(is64?56:44);if(!Number.isFinite(phoff)||phoff+phentsize*phnum>b.length)throw Error('Tabela de segmentos ELF fora do arquivo.');
+ const segs=[];let dyn=null;
+ for(let i=0;i<phnum;i++){const o=phoff+i*phentsize,type=u32(o),off=is64?u64(o+8):u32(o+4),va=is64?u64(o+16):u32(o+8),filesz=is64?u64(o+32):u32(o+16);if(type===1)segs.push({off,va,filesz});if(type===2)dyn={off,filesz};}
+ let needed=[];if(dyn&&Number.isFinite(dyn.off)&&dyn.off+dyn.filesz<=b.length){const ent=is64?16:8;let strtab=null,strsz=0,need=[];for(let o=dyn.off;o+ent<=dyn.off+dyn.filesz;o+=ent){const tag=is64?Number(d.getBigInt64(o,end)):d.getInt32(o,end),val=is64?u64(o+8):u32(o+4);if(tag===0)break;if(tag===1)need.push(val);if(tag===5)strtab=val;if(tag===10)strsz=val;}
+  if(strtab!==null){const s=segs.find(x=>strtab>=x.va&&strtab<x.va+x.filesz);if(s){const so=s.off+(strtab-s.va);for(const n of need){let q=so+n,t='';while(q<b.length&&b[q]!==0&&t.length<300)t+=String.fromCharCode(b[q++]);needed.push(t||'(nome inválido)');}}}
+ }
+ const machineName=machine===183?'AArch64':machine===40?'ARM 32-bit':machine===3?'x86':machine===62?'x86-64':'Machine '+machine;
+ return {class:cls===2?'ELF64':cls===1?'ELF32':'Desconhecida',machine:machineName,endianness:end?'Little-endian':'Big-endian',needed};
+}
+function sdkName(x){const n=Number(x);const names={29:'Android 10',30:'Android 11',31:'Android 12',32:'Android 12L',33:'Android 13',34:'Android 14',35:'Android 15',28:'Android 9',27:'Android 8.1',26:'Android 8.0',24:'Android 7.0',23:'Android 6.0',22:'Android 5.1',21:'Android 5.0'};return Number.isFinite(n)?'API '+n+(names[n]?' ('+names[n]+')':'') : x;}
+btn.addEventListener('click',async()=>{if(!chosen)return;btn.disabled=true;btn.textContent='Analisando...';out.innerHTML='<div class="card">Lendo Manifest e bibliotecas nativas...</div>';const report=[];
+ try{
+ const entries=await readZipDirectory(chosen),byName=new Map(entries.map(e=>[e.name,e])),manifestEntry=byName.get('AndroidManifest.xml');let manifest=null,manifestError=null;
+ if(manifestEntry){try{manifest=parseManifest(await extractEntry(chosen,manifestEntry,8*1024*1024));}catch(e){manifestError=e.message;}}
+ const libs=entries.filter(e=>/^lib\/arm64-v8a\/[^/]+\.so$/i.test(e.name)),libResults=[];
+ for(const e of libs.slice(0,12)){try{const bytes=await extractEntry(chosen,e,32*1024*1024);libResults.push({name:e.name,info:parseElf(bytes),error:null});}catch(err){libResults.push({name:e.name,error:err.message});}}
+ const dex=entries.filter(e=>/^classes(?:[0-9]+)?\.dex$/i.test(e.name)).map(e=>e.name),abis=[...new Set(entries.filter(e=>/^lib\/[^/]+\/[^/]+\.so$/i.test(e.name)).map(e=>e.name.split('/')[1]))],warnings=[],checks=[];
+ if(manifest){if(manifest.minSdk!=='Não declarado'){const min=Number(manifest.minSdk);if(Number.isFinite(min)&&min>29)warnings.push('minSdkVersion '+min+' é superior à API 29 (Android 10): o sistema normalmente impedirá a instalação.');else checks.push('minSdkVersion não supera Android 10.');}
+ if(manifest.targetSdk!=='Não declarado'){const t=Number(manifest.targetSdk);if(Number.isFinite(t)&&t>29)checks.push('targetSdkVersion '+t+' é superior à API 29; isso não significa, por si só, incompatibilidade.');}
+ }else warnings.push('Não foi possível decodificar o Manifest: '+(manifestError||'arquivo ausente')+'.');
+ if(abis.includes('arm64-v8a'))checks.push('O pacote inclui bibliotecas arm64-v8a, arquitetura do Galaxy S9.');
+ if(libs.length===0)checks.push('Nenhuma biblioteca arm64-v8a encontrada no diretório lib/.');
+ for(const l of libResults){if(l.info){if(l.info.machine!=='AArch64')warnings.push(l.name+' declara '+l.info.machine+' apesar de estar na pasta arm64-v8a.');for(const dep of l.info.needed){if(dep.startsWith('lib')){} }}}
+ const deps=[...new Set(libResults.flatMap(l=>l.info?l.info.needed:[]))];
+ const manifestLines=manifest?[
+ row('Pacote',manifest.package),row('Versão',manifest.versionName),row('Version code',manifest.versionCode),row('SDK mínimo',manifest.minSdk==='Não declarado'?manifest.minSdk:sdkName(manifest.minSdk)),row('SDK alvo',manifest.targetSdk==='Não declarado'?manifest.targetSdk:sdkName(manifest.targetSdk))
+ ].join(''):'<div class="notice">Manifest não decodificado: '+esc(manifestError||'não encontrado')+'</div>';
+ const libLines=libResults.map(l=>'<li><strong>'+esc(l.name)+'</strong><br>'+ (l.info?esc(l.info.class+' · '+l.info.machine+' · '+l.info.endianness)+(l.info.needed.length?'<br>Dependências: '+esc(l.info.needed.join(', ')):'<br>Dependências DT_NEEDED: nenhuma identificada'):'<span class="warn">'+esc(l.error)+'</span>')+'</li>').join('');
+ const perms=manifest&&manifest.permissions.length?manifest.permissions.slice(0,35).map(x=>'<li>'+esc(x)+'</li>').join(''):'<li>Nenhuma permissão listada ou Manifest não decodificado.</li>';
+ report.push('AI APK LAB 0.3.0 — Relatório de compatibilidade','Arquivo: '+chosen.name,'Tamanho: '+(chosen.size/1048576).toFixed(2)+' MB','Entradas ZIP: '+entries.length,'DEX: '+(dex.join(', ')||'Nenhum encontrado'),'ABIs: '+(abis.join(', ')||'Nenhuma encontrada'),'','MANIFEST',manifest?JSON.stringify(manifest,null,2):'Falha: '+(manifestError||'não encontrado'),'','BIBLIOTECAS ELF',...libResults.map(l=>l.name+': '+(l.info?JSON.stringify(l.info):l.error)),'','DEPENDÊNCIAS NATIVAS: '+(deps.join(', ')||'Não identificadas'),'','VERIFICAÇÕES',...checks.map(x=>'+ '+x),...warnings.map(x=>'! '+x),'','Limitações: não analisa chamadas de API no DEX, código nativo completo, requisitos de GPU/driver, nem logs de execução. Não confirma compatibilidade total.');
+ const reportText=report.join('\n');
+ out.innerHTML='<div class="card"><div class="status">● Diagnóstico local concluído</div><h3>Manifest Android</h3>'+manifestLines+'<h3>Bibliotecas nativas ELF</h3><ul>'+ (libLines||'<li>Nenhuma biblioteca arm64-v8a localizada.</li>')+'</ul><h3>Permissões declaradas</h3><ul>'+perms+'</ul><h3>Verificações</h3>'+(checks.length?'<ul class="ok">'+checks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(warnings.length?'<h3>Alertas</h3><ul class="warn">'+warnings.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="ok">Nenhum bloqueio evidente detectado nesta etapa.</p>')+'<div class="notice">O resultado é um diagnóstico preliminar. Bibliotecas nativas podem exigir APIs do sistema, extensões gráficas ou drivers que não são revelados apenas pelo cabeçalho ELF. Para descobrir a causa do fechamento, ainda precisaremos de logs do Android.</div><button id="saveReport" class="secondary">Baixar relatório TXT</button></div>';
+ document.getElementById('saveReport').onclick=()=>{const blob=new Blob([reportText],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ai-apk-lab-0.3-report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);};
+ }catch(e){out.innerHTML='<div class="notice">Falha na análise: '+esc(e.message||e)+'</div>';}finally{btn.disabled=!chosen;btn.textContent='Analisar APK';}
+});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
