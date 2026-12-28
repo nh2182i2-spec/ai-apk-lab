@@ -1,4 +1,4 @@
-const CACHE_NAME = "ai-apk-lab-v022";
+const CACHE_NAME = "ai-apk-lab-v030";
 const CORE = ["./", "./index.html", "./manifest.webmanifest"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
