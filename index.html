@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131b">
+<meta name="description" content="AI APK LAB — laboratório de compatibilidade Android">
+<title>AI APK LAB</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#0d1017;--panel:#151b26;--panel2:#1b2432;--line:#293447;--txt:#eef3fb;--muted:#9ba9bc;--green:#4ade80;--blue:#70a7ff;--amber:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17243a 0,#0d1017 55%);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{max-width:900px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#2563eb,#16a34a);display:grid;place-items:center;font-size:22px;font-weight:800}.brand h1{font-size:20px;letter-spacing:.08em;margin:0}.brand small{color:var(--muted);font-size:10px;letter-spacing:.12em}.pill{border:1px solid #27553b;color:#86efac;background:#10251b;border-radius:99px;padding:6px 10px;font-size:11px}
+h2{font-size:20px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 18px;line-height:1.5}.hero{background:linear-gradient(135deg,#18263a,#151b26 65%);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:16px}.hero p{color:var(--muted);margin:7px 0 0;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:rgba(21,27,38,.94);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}.card h3{font-size:15px;margin:8px 0 5px}.card p{font-size:12px;color:var(--muted);line-height:1.45;margin:0}.ico{font-size:23px}.device{display:flex;justify-content:space-between;gap:12px;align-items:center}.device strong{display:block}.device small{color:var(--muted)}.tag{font-size:11px;color:#bbf7d0;background:#12301f;padding:5px 8px;border-radius:99px;white-space:nowrap}
+.upload{margin-top:14px;border:1.5px dashed #49617e;border-radius:16px;padding:22px;text-align:center;background:#111a27}.upload input{display:none}.upload label{display:inline-block;background:#2563eb;padding:11px 17px;border-radius:11px;font-weight:650;cursor:pointer;margin-top:12px}.filename{color:var(--green);font-size:12px;margin-top:10px;overflow-wrap:anywhere}.notice{border-left:3px solid var(--amber);padding:10px 12px;background:#282315;color:#e8d9a8;border-radius:7px;font-size:12px;line-height:1.5;margin-top:14px}
+button{border:0;color:white;background:#2563eb;padding:11px 15px;border-radius:11px;font-weight:650;font-size:13px;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#263346}.section{margin-top:18px}.status{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#64748b}.footer{color:#748196;text-align:center;font-size:11px;margin-top:28px;line-height:1.5}
+@media(min-width:650px){main{padding:34px 24px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding:28px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="brand"><div class="logo">A</div><div><h1>AI APK LAB</h1><small>ANDROID COMPATIBILITY ENGINE</small></div></div>
+    <span class="pill">PROTÓTIPO LOCAL</span>
+  </header>
+  <section class="hero">
+    <div class="status"><span class="dot"></span><span id="backendStatus">Servidor de análise ainda não conectado</span></div>
+    <h2 style="margin-top:13px">Seu laboratório Android</h2>
+    <p>Investigue incompatibilidades, examine APKs e organize correções para jogos que não funcionam no seu dispositivo.</p>
+  </section>
+  <section class="card device">
+    <div><strong>Dispositivo de referência</strong><small>Galaxy S9 · Snapdragon 845 · ARM64</small></div>
+    <span class="tag">Android 10</span>
+  </section>
+  <section class="section">
+    <h2>Nova análise</h2>
+    <p class="sub">Selecione um APK que você tenha direito de analisar. Nesta primeira etapa, o arquivo permanece no navegador: ainda não é enviado para nenhum servidor.</p>
+    <div class="upload">
+      <div class="ico">📦</div><strong>Escolha um arquivo APK</strong>
+      <p class="sub" style="margin:5px 0 0;font-size:12px">A seleção do arquivo funciona nesta versão de interface.</p>
+      <input id="apk" type="file" accept=".apk,application/vnd.android.package-archive">
+      <label for="apk">Selecionar APK</label>
+      <div id="filename" class="filename">Nenhum arquivo selecionado</div>
+    </div>
+    <div class="notice">Privacidade: não envie APKs confidenciais ou de terceiros sem autorização. A conexão com o motor de análise na nuvem será adicionada depois, com autenticação, limite de tamanho e opção de apagar os arquivos.</div>
+  </section>
+  <section class="section grid">
+    <article class="card"><div class="ico">🔬</div><h3>Análise técnica</h3><p>Manifest, SDK, arquitetura, DEX e bibliotecas nativas.</p></article>
+    <article class="card"><div class="ico">🧠</div><h3>Diagnóstico IA</h3><p>Explicação dos achados e hipóteses de incompatibilidade.</p></article>
+    <article class="card"><div class="ico">🛠️</div><h3>Plano de correção</h3><p>Alterações propostas, riscos e possibilidade de reversão.</p></article>
+    <article class="card"><div class="ico">📋</div><h3>Histórico</h3><p>Registro de análises e resultados de testes.</p></article>
+  </section>
+  <section class="section card">
+    <h3 style="margin-top:0">Projeto prioritário</h3>
+    <div class="device"><div><strong>Poppy Playtime Chapter 3</strong><small>Investigação de compatibilidade Android 10</small></div><span class="tag">Aguardando APK</span></div>
+  </section>
+  <div class="footer">AI APK LAB · versão de interface 0.1<br>Esta versão ainda não executa desmontagem, análise de IA ou reconstrução de APK.</div>
+</main>
+<script>
+const input=document.getElementById('apk'), label=document.getElementById('filename');
+input.addEventListener('change',()=>{
+ const f=input.files && input.files[0];
+ label.textContent=f ? `${f.name} · ${(f.size/1024/1024).toFixed(2)} MB · selecionado localmente` : 'Nenhum arquivo selecionado';
+});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
