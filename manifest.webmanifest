@@ -5,5 +5,5 @@
   "display": "standalone",
   "background_color": "#10131b",
   "theme_color": "#10131b",
-  "description": "Laboratório local de análise estrutural de APKs"
+  "description": "Laboratório local de diagnóstico estrutural e compatibilidade de APKs"
 }
